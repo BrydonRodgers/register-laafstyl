@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="favicon-180.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://register.laafstyl.org/#org","name":"BROD Traders (Pty) Ltd","alternateName":"LaafStyl","url":"https://www.laafstyl.org/","logo":"https://register.laafstyl.org/logo-mark-128.png","identifier":"2025/529742/07","email":"laafstylfamily@gmail.com","telephone":"+27636691391","address":{"@type":"PostalAddress","addressLocality":"Langebaan","addressRegion":"Western Cape","addressCountry":"ZA"}},
+{"@type":"Organization","@id":"https://register.laafstyl.org/#org","name":"BROD Traders (Pty) Ltd","alternateName":"LaafStyl","url":"https://www.laafstyl.org/","logo":"https://register.laafstyl.org/logo-mark-128.png","identifier":"2025/529742/07","email":"info@laafstyl.org","telephone":"+27636691391","address":{"@type":"PostalAddress","addressLocality":"Langebaan","addressRegion":"Western Cape","addressCountry":"ZA"}},
 {"@type":"Service","@id":"https://register.laafstyl.org/#service","name":"LaafConnect","serviceType":"WhatsApp AI assistant for businesses","description":"An AI assistant that answers customer questions and takes bookings on a business's WhatsApp number, with a personal dashboard for each client.","provider":{"@id":"https://register.laafstyl.org/#org"},"areaServed":{"@type":"Country","name":"South Africa"},"url":"https://register.laafstyl.org/","offers":[
 {"@type":"Offer","name":"Pack 1: FAQ Only","price":"499","priceCurrency":"ZAR","description":"Per month, excluding VAT. 5,000 messages per month."},
 {"@type":"Offer","name":"Pack 2: Full Suite","price":"1000","priceCurrency":"ZAR","description":"Per month, excluding VAT. 10,000 messages per month, appointment booking and voice note transcription."}]}
@@ -331,7 +331,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 <div class="stats-strip">
   <div class="stat-item"><div class="stat-num">R499</div><div class="stat-label">From, per month excl. VAT</div></div>
   <div class="stat-item"><div class="stat-num">7 days</div><div class="stat-label">Free trial, no credit card</div></div>
-  <div class="stat-item"><div class="stat-num">11</div><div class="stat-label">Official languages to choose from</div></div>
+  <div class="stat-item"><div class="stat-num">11</div><div class="stat-label">South African languages to choose from</div></div>
   <div class="stat-item"><div class="stat-num">Langebaan</div><div class="stat-label">Western Cape, South Africa</div></div>
 </div>
 
@@ -359,7 +359,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
   <div class="lang-section-header">
     <div class="section-label">Languages</div>
     <h2 class="section-title" id="lang-h">Pick the language your assistant answers in</h2>
-    <p>At sign-up you choose from all 11 official South African languages, or leave it on multilingual auto-detect. Test it in your own language during the free trial.</p>
+    <p>At sign-up you choose from all 11 South African languages, or leave it on multilingual auto-detect. Test it in your own language during the free trial.</p>
   </div>
   <div class="lang-grid" id="lang-grid"></div>
 </section>
@@ -404,7 +404,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
           <div class="pkg-features">
             <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>5,000 messages per month</span></div>
             <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>AI-powered FAQ replies on WhatsApp</span></div>
-            <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>Choose your assistant's language (11 official languages)</span></div>
+            <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>Choose your assistant's language (11 South African languages)</span></div>
             <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>AI set up with your business details</span></div>
             <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>Personal client dashboard</span></div>
             <div class="pkg-feature"><div class="feat-check c-blue">✓</div><span>Auto-generated monthly invoices</span></div>
@@ -480,10 +480,8 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
       <div class="form-success" id="form-success">
         <div class="success-icon">✓</div>
         <div class="success-title">You're all set!</div>
-        <p class="success-sub">Your AI assistant is being configured right now. Scan the QR code to connect your WhatsApp.</p>
+        <p class="success-sub">Thanks! We'll WhatsApp you to set up your assistant and connect your number.</p>
         <div class="success-email-note" id="success-email-note"></div>
-        <a class="btn-connect" id="btn-connect" href="#" target="_blank">Connect My WhatsApp →</a>
-        <p style="font-size:12px;color:var(--muted)">The connect page will show a live QR code to scan with WhatsApp.</p>
       </div>
 
       <!-- FORM -->
@@ -583,7 +581,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
   </div>
   <div class="footer-links">
     <a href="https://wa.me/27636691391" class="footer-link">WhatsApp 063 669 1391</a>
-    <a href="mailto:laafstylfamily@gmail.com" class="footer-link">laafstylfamily@gmail.com</a>
+    <a href="mailto:info@laafstyl.org" class="footer-link">info@laafstyl.org</a>
     <a href="https://www.laafstyl.org/" class="footer-link">LaafStyl</a>
   </div>
 </footer>
@@ -703,30 +701,22 @@ async function submitForm(){
 }
 
 function showSuccess(clientName, email, pack){
-  const connectUrl = 'https://register.laafstyl.org/connect/' + clientName;
-
   // Update email note
   const noteEl = document.getElementById('success-email-note');
   if(email){
-    noteEl.textContent = '📧 We\'re sending your connect link to ' + email;
+    noteEl.textContent = '📧 We\'re sending a confirmation to ' + email;
   } else {
     noteEl.style.display = 'none';
   }
 
-  // Update connect button — hide for web dev enquiries
-  const btnConnect = document.getElementById('btn-connect');
   if(pack === 'webdev'){
-    btnConnect.style.display = 'none';
     noteEl.textContent = 'Thanks for your enquiry! We\'ll contact you on WhatsApp within a few hours to discuss your project.';
     noteEl.style.display = 'block';
-  } else {
-    btnConnect.href = connectUrl;
-    btnConnect.style.display = 'block';
   }
 
   document.getElementById('form-body').style.display='none';
   document.getElementById('form-success').style.display='block';
-  toast('You\'re all set! Scan the QR code to go live.','success');
+  toast('Signup received. We\'ll WhatsApp you.','success');
 }
 
 document.addEventListener('keydown',e=>{
